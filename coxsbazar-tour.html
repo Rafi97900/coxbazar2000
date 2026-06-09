@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>৪ দিনের কক্সবাজার ভ্রমণ — একটি সিনেমাটিক যাত্রা</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;700&family=Noto+Sans+Bengali:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════
+   RESET & ROOT
+═══════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --c-ocean:#0077B6;
+  --c-sea:#00B4D8;
+  --c-aqua:#90E0EF;
+  --c-sand:#F4D6A0;
+  --c-sunset:#FF7B54;
+  --c-gold:#FFD700;
+  --c-navy:#001D3D;
+  --c-deep:#000d1f;
+  --c-white:#FFFFFF;
+  --f-head:'Hind Siliguri',sans-serif;
+  --f-body:'Noto Sans Bengali',sans-serif;
+  --f-serif:'Noto Serif Bengali',serif;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{
+  background:var(--c-deep);
+  font-family:var(--f-body);
+  color:var(--c-white);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL PROGRESS
+═══════════════════════════════════════════ */
+#prog{
+  position:fixed;top:0;left:0;height:3px;width:0%;
+  background:linear-gradient(90deg,var(--c-ocean),var(--c-sea),var(--c-aqua),var(--c-sand),var(--c-sunset));
+  z-index:2000;pointer-events:none;transition:width .05s linear;
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+#nav{
+  position:fixed;inset:0 0 auto;z-index:1500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 40px;transition:all .5s var(--ease-out);
+}
+#nav.solid{
+  background:rgba(0,13,31,.88);
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  padding:14px 40px;
+  border-bottom:1px solid rgba(144,224,239,.08);
+  box-shadow:0 4px 40px rgba(0,0,0,.4);
+}
+.nav-logo{
+  font-family:var(--f-head);font-weight:700;font-size:20px;
+  background:linear-gradient(135deg,var(--c-aqua),var(--c-sand));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;letter-spacing:.02em;
+}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  font-family:var(--f-body);font-size:13px;font-weight:400;
+  color:rgba(255,255,255,.55);text-decoration:none;letter-spacing:.08em;
+  transition:color .3s;position:relative;padding-bottom:4px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:1px;
+  background:var(--c-aqua);transition:width .3s var(--ease-out);
+}
+.nav-links a:hover{color:var(--c-aqua)}
+.nav-links a:hover::after{width:100%}
+@media(max-width:640px){.nav-links{display:none}#nav{padding:16px 20px}}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+#hero{
+  position:relative;height:100vh;min-height:600px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#034c88 0%,#012245 40%,#000d1f 100%);
+}
+
+/* Stars */
+.star-field{position:absolute;inset:0;pointer-events:none}
+.st{
+  position:absolute;background:#fff;border-radius:50%;
+  animation:blink var(--dur,3s) ease-in-out var(--dl,0s) infinite alternate;
+}
+@keyframes blink{0%{opacity:.1}100%{opacity:var(--op,.9)}}
+
+/* Clouds */
+.cld{
+  position:absolute;border-radius:100px;
+  background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  filter:blur(10px);pointer-events:none;
+  animation:cldDrift var(--cdur,30s) linear var(--cdl,0s) infinite;
+}
+@keyframes cldDrift{0%{transform:translateX(-300px)}100%{transform:translateX(calc(100vw + 300px))}}
+
+/* Waves */
+.wave-wrap{position:absolute;bottom:0;left:0;width:100%;height:42%;pointer-events:none}
+.wave-wrap svg{position:absolute;bottom:0;width:200%;height:100%;left:0}
+.wv1{fill:rgba(0,119,182,.45);animation:wShift 7s ease-in-out infinite alternate}
+.wv2{fill:rgba(0,60,120,.55);animation:wShift 9s ease-in-out infinite alternate-reverse}
+.wv3{fill:rgba(0,13,31,.85);animation:wShift 11s ease-in-out infinite alternate}
+@keyframes wShift{0%{transform:translateX(0)}100%{transform:translateX(-25%)}}
+
+/* Bubbles */
+.bubble{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 35% 35%,rgba(144,224,239,.6),rgba(0,180,216,.1));
+  border:1px solid rgba(144,224,239,.3);
+  animation:bubbleRise linear var(--bddur,8s) var(--bddl,0s) infinite;
+}
+@keyframes bubbleRise{
+  0%{transform:translateY(0) translateX(0);opacity:0}
+  10%{opacity:.7}
+  90%{opacity:.3}
+  100%{transform:translateY(-110vh) translateX(calc(var(--bx,20px)));opacity:0}
+}
+
+/* Hero text */
+.hero-wrap{position:relative;z-index:10;text-align:center;padding:0 24px;max-width:880px}
+.hero-label{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--f-body);font-size:13px;letter-spacing:.35em;
+  color:rgba(144,224,239,.75);margin-bottom:28px;text-transform:uppercase;
+}
+.hero-label::before,.hero-label::after{content:'';flex:1;height:1px;width:40px;background:rgba(144,224,239,.3)}
+.hero-h1{
+  font-family:var(--f-head);font-size:clamp(48px,10vw,130px);
+  font-weight:700;line-height:1.0;
+  background:linear-gradient(155deg,#fff 0%,#c8f0ff 35%,var(--c-sand) 70%,var(--c-sunset) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:-.02em;margin-bottom:22px;
+}
+.hero-sub{
+  font-family:var(--f-body);font-size:clamp(16px,2.5vw,24px);
+  font-weight:300;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:52px;
+}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-cue-txt{
+  font-size:11px;letter-spacing:.35em;color:rgba(255,255,255,.35);
+  font-family:var(--f-body);text-transform:uppercase;
+}
+.scroll-cue-line{
+  width:1px;height:64px;
+  background:linear-gradient(180deg,rgba(144,224,239,.5),transparent);
+  animation:scPulse 2.2s ease-in-out infinite;
+}
+@keyframes scPulse{0%,100%{opacity:.2;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ═══════════════════════════════════════════
+   OVERVIEW STRIP (stats between hero & TL)
+═══════════════════════════════════════════ */
+#overview{
+  background:linear-gradient(180deg,#000d1f,#011830);
+  padding:60px 40px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:1px;
+}
+.ov-item{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:28px 20px;
+  border-right:1px solid rgba(255,255,255,.05);
+}
+.ov-item:last-child{border-right:none}
+.ov-num{
+  font-family:var(--f-head);font-size:clamp(36px,5vw,58px);font-weight:700;
+  background:linear-gradient(135deg,var(--c-aqua),var(--c-sea));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.ov-lbl{font-size:13px;color:rgba(255,255,255,.45);font-family:var(--f-body);text-align:center;line-height:1.5}
+@media(max-width:640px){
+  #overview{grid-template-columns:repeat(2,1fr)}
+  .ov-item:nth-child(2){border-right:none}
+}
+
+/* ═══════════════════════════════════════════
+   TIMELINE
+═══════════════════════════════════════════ */
+#timeline{
+  padding:100px 24px 80px;
+  background:linear-gradient(180deg,#011830,#001224);
+  position:relative;overflow:hidden;
+}
+#timeline::before{
+  content:'';position:absolute;top:0;left:50%;width:1px;height:100%;
+  background:linear-gradient(180deg,transparent,rgba(0,180,216,.3) 10%,rgba(0,180,216,.3) 90%,transparent);
+  transform:translateX(-50%);
+}
+.sec-eyebrow{
+  text-align:center;font-size:12px;letter-spacing:.4em;
+  color:rgba(144,224,239,.5);font-family:var(--f-body);
+  text-transform:uppercase;margin-bottom:16px;
+}
+.sec-title{
+  text-align:center;font-family:var(--f-head);
+  font-size:clamp(30px,5vw,56px);font-weight:700;
+  background:linear-gradient(135deg,var(--c-aqua) 0%,var(--c-sand) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:12px;
+}
+.sec-sub{
+  text-align:center;font-family:var(--f-body);
+  font-size:clamp(14px,2vw,18px);
+  color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:72px;
+}
+.tl-wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:0}
+.tl-row{
+  display:grid;grid-template-columns:1fr 48px 1fr;
+  align-items:center;position:relative;
+}
+.tl-row:nth-child(odd) .tl-card{margin-left:auto;text-align:right}
+.tl-row:nth-child(even) .tl-card-r{margin-right:auto}
+.tl-spacer{display:flex;flex-direction:column;align-items:center;gap:0;position:relative}
+.tl-pin{
+  width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle,var(--c-sea),var(--c-ocean));
+  border:2.5px solid var(--c-aqua);flex-shrink:0;
+  box-shadow:0 0 0 6px rgba(0,180,216,.12),0 0 24px rgba(0,180,216,.4);
+  animation:pinPulse 2.5s ease-in-out infinite;z-index:2;
+}
+@keyframes pinPulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(0,180,216,.1),0 0 16px rgba(0,180,216,.3)}
+  50%{box-shadow:0 0 0 8px rgba(0,180,216,.15),0 0 32px rgba(0,180,216,.5)}
+}
+.tl-line-seg{flex:1;width:2px;background:linear-gradient(180deg,rgba(0,180,216,.25),rgba(0,180,216,.15))}
+.tl-card,.tl-card-r{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:18px;padding:26px 28px;
+  transition:background .4s,border-color .4s,transform .4s;
+  width:92%;
+}
+.tl-card:hover,.tl-card-r:hover{
+  background:rgba(255,255,255,.08);
+  border-color:rgba(144,224,239,.2);
+  transform:translateY(-3px);
+}
+.tl-card-empty{width:92%;margin-left:auto}
+.tl-day-pill{
+  display:inline-block;
+  background:linear-gradient(135deg,rgba(0,119,182,.6),rgba(0,180,216,.4));
+  border:1px solid rgba(0,180,216,.3);
+  border-radius:30px;padding:5px 16px;
+  font-size:12px;font-family:var(--f-body);font-weight:600;
+  color:var(--c-aqua);letter-spacing:.05em;margin-bottom:12px;
+}
+.tl-card h3,.tl-card-r h3{
+  font-family:var(--f-head);font-size:clamp(17px,2.5vw,22px);
+  font-weight:600;margin-bottom:10px;line-height:1.35;color:#fff;
+}
+.tl-card p,.tl-card-r p{
+  font-family:var(--f-body);font-size:14px;
+  color:rgba(255,255,255,.5);line-height:1.75;
+}
+@media(max-width:700px){
+  .tl-row{grid-template-columns:32px 1fr}
+  .tl-row .tl-card,.tl-row .tl-card-r{width:100%;text-align:left;margin:0}
+  .tl-card-empty{display:none}
+  .tl-row:nth-child(odd) .tl-card{margin-left:0}
+  .tl-spacer{order:-1}
+}
+
+/* ═══════════════════════════════════════════
+   SHARED DAY SECTION
+═══════════════════════════════════════════ */
+.day-sec{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+}
+.day-bg{
+  position:absolute;inset:0;
+  background-size:cover;background-position:center 50%;
+  will-change:transform;
+}
+.day-fg{position:relative;z-index:5;width:100%;max-width:960px;margin:0 auto;padding:100px 32px 80px}
+.day-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.4em;color:rgba(144,224,239,.6);
+  font-family:var(--f-body);text-transform:uppercase;margin-bottom:20px;
+}
+.day-tag-dot{width:5px;height:5px;border-radius:50%;background:var(--c-aqua);animation:pinPulse 2s ease-in-out infinite}
+.day-h2{
+  font-family:var(--f-head);font-size:clamp(38px,7vw,90px);
+  font-weight:700;line-height:1.05;margin-bottom:22px;letter-spacing:-.02em;
+}
+.day-desc{
+  font-family:var(--f-body);font-size:clamp(16px,2.2vw,21px);
+  font-weight:300;color:rgba(255,255,255,.65);
+  line-height:1.75;max-width:640px;margin-bottom:48px;
+}
+.pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:48px}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(0,180,216,.12);
+  border:1px solid rgba(0,180,216,.25);
+  border-radius:100px;padding:8px 18px;
+  font-size:13px;font-family:var(--f-body);
+  color:rgba(144,224,239,.9);
+  transition:background .3s,border-color .3s;
+}
+.pill:hover{background:rgba(0,180,216,.22);border-color:rgba(0,180,216,.4)}
+.pill-dot{width:6px;height:6px;border-radius:50%;background:var(--c-aqua);flex-shrink:0}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:0}
+.gc{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;padding:22px 20px;
+  transition:all .4s var(--ease-out);
+  cursor:default;
+}
+.gc:hover{
+  background:rgba(255,255,255,.1);
+  border-color:rgba(144,224,239,.25);
+  transform:translateY(-5px);
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.gc-icon{font-size:26px;margin-bottom:14px;display:block;line-height:1}
+.gc h4{
+  font-family:var(--f-head);font-size:15px;font-weight:600;
+  color:#fff;margin-bottom:8px;
+}
+.gc p{font-family:var(--f-body);font-size:13px;color:rgba(255,255,255,.5);line-height:1.65}
+
+/* Dividers between sections */
+.wave-divider{
+  position:absolute;bottom:-1px;left:0;width:100%;
+  overflow:hidden;line-height:0;pointer-events:none;z-index:6;
+}
+.wave-divider svg{display:block;width:100%;height:80px}
+
+/* ═══════════════════════════════════════════
+   DAY 1 SPECIFICS
+═══════════════════════════════════════════ */
+#d1-bg{background:linear-gradient(160deg,#000f22 0%,#011e3a 25%,#013a60 55%,#6b3010 80%,#a84a00 100%)}
+.d1-sun{
+  position:absolute;right:12%;top:12%;
+  width:110px;height:110px;border-radius:50%;
+  background:radial-gradient(circle at 38% 38%,#fff5a0,#ffd700 30%,#ff8c00 60%,rgba(255,100,0,.2) 80%,transparent 100%);
+  box-shadow:0 0 60px rgba(255,165,0,.35),0 0 120px rgba(255,100,0,.15);
+  animation:sunFloat 7s ease-in-out infinite alternate;
+}
+@keyframes sunFloat{0%{transform:translateY(10px) scale(.98)}100%{transform:translateY(-18px) scale(1.02)}}
+.d1-rays{
+  position:absolute;right:12%;top:12%;
+  width:110px;height:110px;
+  background:radial-gradient(circle,rgba(255,200,0,.15) 0%,transparent 70%);
+  border-radius:50%;animation:sunFloat 7s ease-in-out infinite alternate;
+  transform:scale(2.8);opacity:.6;
+}
+.d1-sand{
+  position:absolute;bottom:0;left:0;right:0;height:22%;
+  background:linear-gradient(0deg,#8B6020 0%,#b07a30 35%,rgba(150,100,30,0) 100%);
+  opacity:.5;
+}
+.d1-sand-tex{
+  position:absolute;bottom:0;left:0;right:0;height:18%;
+  background:repeating-linear-gradient(
+    90deg,transparent,transparent 3px,rgba(255,210,120,.04) 3px,rgba(255,210,120,.04) 6px
+  );
+  opacity:.6;
+}
+
+/* ═══════════════════════════════════════════
+   ROUTE SECTION (between Day 1 & Day 2)
+═══════════════════════════════════════════ */
+#route{
+  background:linear-gradient(180deg,#001224 0%,#00101f 100%);
+  padding:90px 24px;position:relative;overflow:hidden;
+}
+#route::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 0%,rgba(0,119,182,.1),transparent 60%);
+}
+.route-inner{max-width:680px;margin:0 auto;position:relative;z-index:2}
+.route-track{position:relative;margin-top:60px}
+.route-track-line{
+  position:absolute;left:50%;top:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--c-sea),var(--c-aqua),var(--c-sea));
+  transform:translateX(-50%);opacity:.3;
+}
+.rt-stop{
+  display:grid;grid-template-columns:1fr 60px 1fr;
+  align-items:center;margin-bottom:28px;
+}
+.rt-time{font-size:13px;font-family:var(--f-body);color:rgba(255,255,255,.4);text-align:right;padding-right:20px}
+.rt-mid{display:flex;justify-content:center;align-items:center}
+.rt-dot{
+  width:13px;height:13px;border-radius:50%;
+  background:var(--c-sea);border:2px solid var(--c-aqua);
+  box-shadow:0 0 0 4px rgba(0,180,216,.1),0 0 14px rgba(0,180,216,.35);
+  flex-shrink:0;position:relative;z-index:2;
+  transition:transform .3s,box-shadow .3s;
+}
+.rt-stop:hover .rt-dot{
+  transform:scale(1.3);
+  box-shadow:0 0 0 6px rgba(0,180,216,.15),0 0 24px rgba(0,180,216,.5);
+}
+.rt-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;padding:14px 18px;
+  transition:all .35s;cursor:default;
+  padding-left:20px;
+}
+.rt-stop:hover .rt-card{background:rgba(0,180,216,.07);border-color:rgba(0,180,216,.2)}
+.rt-card b{font-family:var(--f-head);font-size:15px;font-weight:600;color:var(--c-aqua);display:block;margin-bottom:4px}
+.rt-card small{font-family:var(--f-body);font-size:12px;color:rgba(255,255,255,.38)}
+.rt-stop.final .rt-dot{
+  background:var(--c-gold);border-color:#ffa500;width:18px;height:18px;
+  box-shadow:0 0 0 6px rgba(255,215,0,.1),0 0 24px rgba(255,165,0,.5);
+  animation:pinPulse 2s ease-in-out infinite;
+}
+.rt-stop.final .rt-card b{color:var(--c-gold)}
+.rt-stop.final .rt-card{border-color:rgba(255,215,0,.2);background:rgba(255,165,0,.06)}
+@media(max-width:640px){
+  .rt-stop{grid-template-columns:40px 1fr}
+  .rt-time{display:none}
+  .rt-mid{justify-content:flex-start}
+  .route-track-line{left:20px}
+}
+
+/* ═══════════════════════════════════════════
+   DAY 2 SPECIFICS — ROAD
+═══════════════════════════════════════════ */
+#d2-bg{background:linear-gradient(175deg,#050d1a 0%,#091a30 40%,#012a4a 75%,#013850 100%)}
+.road-stage{
+  position:absolute;bottom:0;left:0;right:0;height:52%;
+  pointer-events:none;overflow:hidden;
+}
+.road-stage svg{display:block;width:100%;height:100%}
+.rd-line{
+  stroke-dasharray:70 35;
+  animation:rdScroll 1.4s linear infinite;
+}
+@keyframes rdScroll{0%{stroke-dashoffset:0}100%{stroke-dashoffset:-105}}
+.rd-water-line{
+  stroke-dasharray:50 25;
+  animation:waterScroll var(--ws,3s) linear infinite;
+}
+@keyframes waterScroll{0%{stroke-dashoffset:0}100%{stroke-dashoffset:var(--wso,-75)}}
+.rd-bike{animation:bikeBob 2.5s ease-in-out infinite alternate}
+@keyframes bikeBob{0%{transform:translateY(0) rotate(-.5deg)}100%{transform:translateY(-6px) rotate(.5deg)}}
+
+/* ═══════════════════════════════════════════
+   DAY 3 SPECIFICS — ISLAND
+═══════════════════════════════════════════ */
+#d3-bg{background:linear-gradient(175deg,#020c18 0%,#011825 40%,#012540 75%,#013060 100%)}
+.ocean-base{
+  position:absolute;bottom:0;left:0;right:0;height:40%;
+  background:linear-gradient(0deg,#012030 0%,rgba(1,40,65,.6) 60%,transparent 100%);
+}
+.boat-wrap{
+  position:absolute;bottom:26%;left:50%;transform:translateX(-50%);
+  animation:boatFloat 4.5s ease-in-out infinite;
+}
+@keyframes boatFloat{0%,100%{transform:translateX(-50%) translateY(0) rotate(-.8deg)}50%{transform:translateX(-50%) translateY(-14px) rotate(.8deg)}}
+.ripple-center{position:absolute;bottom:24%;left:50%;transform:translateX(-50%) translateY(50%)}
+.rr{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(0,180,216,.25);
+  animation:rrOut 3.5s ease-out var(--rrd,0s) infinite;
+  transform:translate(-50%,-50%);
+}
+@keyframes rrOut{0%{width:20px;height:20px;opacity:.8}100%{width:200px;height:200px;opacity:0}}
+.island-horizon{
+  position:absolute;bottom:33%;left:50%;transform:translateX(-50%);
+  opacity:.25;pointer-events:none;
+}
+
+/* ═══════════════════════════════════════════
+   DAY 4 SPECIFICS — SUNRISE
+═══════════════════════════════════════════ */
+#d4-bg{background:linear-gradient(170deg,#0d0400 0%,#2a0f00 20%,#5c2200 45%,#c05000 70%,#e87530 85%,#ffc040 100%)}
+.sr-glow{
+  position:absolute;bottom:22%;left:50%;
+  width:340px;height:340px;
+  background:radial-gradient(circle,rgba(255,200,60,.35) 0%,rgba(255,120,40,.2) 40%,transparent 70%);
+  border-radius:50%;filter:blur(30px);
+  transform:translateX(-50%);
+  animation:srBreath 6s ease-in-out infinite;
+}
+@keyframes srBreath{0%,100%{transform:translateX(-50%) scale(1);opacity:.7}50%{transform:translateX(-50%) scale(1.25);opacity:1}}
+.sr-disc{
+  position:absolute;bottom:30%;left:50%;transform:translateX(-50%);
+  width:80px;height:40px;overflow:hidden;
+}
+.sr-disc-inner{
+  width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle,#fff8e0,#ffd700 35%,#ff9500 70%,transparent 100%);
+  opacity:.75;animation:srRise 6s ease-in-out infinite alternate;
+}
+@keyframes srRise{0%{transform:translateY(30px)}100%{transform:translateY(0)}}
+
+/* Memory Gallery */
+.mem-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:auto auto;
+  gap:12px;max-width:600px;margin:0 auto;
+}
+.mc{
+  border-radius:14px;overflow:hidden;
+  aspect-ratio:1;position:relative;
+  transition:all .45s var(--ease-out);cursor:default;
+}
+.mc::after{
+  content:attr(data-label);
+  position:absolute;inset:0;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:12px;
+  font-family:var(--f-body);font-size:11px;
+  color:rgba(255,255,255,.7);
+  background:linear-gradient(0deg,rgba(0,0,0,.5),transparent 50%);
+  opacity:0;transition:opacity .3s;
+}
+.mc:hover{transform:scale(1.05);z-index:2;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.mc:hover::after{opacity:1}
+.mc-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:32px}
+@media(max-width:640px){.mem-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ═══════════════════════════════════════════
+   FINALE
+═══════════════════════════════════════════ */
+#finale{
+  min-height:100vh;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 90%,#ff8c00 0%,#8b3800 30%,#3a1200 55%,#000d1f 100%);
+}
+.fin-ocean{
+  position:absolute;bottom:0;left:0;right:0;height:45%;
+  pointer-events:none;overflow:hidden;
+}
+.fin-ocean svg{display:block;width:100%;height:100%}
+.fwv{animation:fwvShift var(--fd,6s) ease-in-out infinite alternate}
+@keyframes fwvShift{0%{transform:translateX(0)}100%{transform:translateX(-6%)}}
+.fin-glow{
+  position:absolute;bottom:30%;left:50%;transform:translateX(-50%);
+  width:400px;height:200px;
+  background:radial-gradient(ellipse,rgba(255,140,0,.3),transparent 70%);
+  filter:blur(40px);pointer-events:none;
+}
+.fin-inner{
+  position:relative;z-index:5;text-align:center;
+  padding:80px 32px;max-width:800px;
+}
+.fin-rule{
+  width:80px;height:1px;margin:0 auto 36px;
+  background:linear-gradient(90deg,transparent,rgba(255,200,80,.5),transparent);
+}
+.fin-quote{
+  font-family:var(--f-serif);
+  font-size:clamp(32px,6vw,76px);
+  font-weight:700;line-height:1.25;
+  background:linear-gradient(150deg,#fff 0%,var(--c-sand) 50%,var(--c-gold) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:28px;
+}
+.fin-qmark{opacity:.35;font-style:normal}
+.fin-sub{
+  font-family:var(--f-body);font-size:clamp(15px,2.2vw,20px);
+  color:rgba(255,255,255,.6);line-height:1.85;margin-bottom:48px;max-width:560px;margin-left:auto;margin-right:auto;
+}
+.fin-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.fin-tag{
+  font-family:var(--f-body);font-size:13px;
+  background:rgba(255,180,50,.1);border:1px solid rgba(255,180,50,.2);
+  color:rgba(255,210,100,.85);border-radius:100px;padding:8px 20px;
+  transition:background .3s;
+}
+.fin-tag:hover{background:rgba(255,180,50,.18)}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer{
+  background:#000509;
+  padding:48px 40px 36px;
+  border-top:1px solid rgba(255,255,255,.04);
+  text-align:center;
+}
+.ft-brand{
+  font-family:var(--f-head);font-size:22px;font-weight:700;
+  background:linear-gradient(135deg,var(--c-aqua),var(--c-sand));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:16px;
+}
+footer p{
+  font-family:var(--f-body);font-size:13px;
+  color:rgba(255,255,255,.28);line-height:2;
+}
+.ft-divider{
+  width:60px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
+  margin:20px auto;
+}
+
+/* ═══════════════════════════════════════════
+   REVEAL UTILITIES  (GSAP targets)
+═══════════════════════════════════════════ */
+.r-up{opacity:0;transform:translateY(36px)}
+.r-left{opacity:0;transform:translateX(-44px)}
+.r-right{opacity:0;transform:translateX(44px)}
+.r-scale{opacity:0;transform:scale(.93) translateY(18px)}
+.r-fade{opacity:0}
+</style>
+</head>
+<body>
+
+<!-- ─── SCROLL PROGRESS ─── -->
+<div id="prog"></div>
+
+<!-- ─── NAV ─── -->
+<nav id="nav">
+  <div class="nav-logo">কক্সবাজার</div>
+  <ul class="nav-links">
+    <li><a href="#d1">প্রথম দিন</a></li>
+    <li><a href="#d2">দ্বিতীয় দিন</a></li>
+    <li><a href="#d3">তৃতীয় দিন</a></li>
+    <li><a href="#d4">চতুর্থ দিন</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="hero">
+  <div class="star-field" id="stars"></div>
+
+  <!-- Clouds -->
+  <div class="cld" style="width:220px;height:38px;top:14%;--cdur:28s;--cdl:-5s"></div>
+  <div class="cld" style="width:160px;height:28px;top:22%;--cdur:36s;--cdl:-18s"></div>
+  <div class="cld" style="width:280px;height:44px;top:9%;--cdur:22s;--cdl:-30s"></div>
+  <div class="cld" style="width:130px;height:22px;top:30%;--cdur:40s;--cdl:-10s;opacity:.6"></div>
+
+  <!-- Waves -->
+  <div class="wave-wrap">
+    <svg viewBox="0 0 2880 240" preserveAspectRatio="none">
+      <path class="wv1" d="M0,120 C320,60 640,180 960,120 C1280,60 1600,180 1920,120 C2240,60 2560,180 2880,120 L2880,240 L0,240Z"/>
+      <path class="wv2" d="M0,150 C360,90 720,200 1080,150 C1440,90 1800,200 2160,150 C2520,90 2700,200 2880,150 L2880,240 L0,240Z"/>
+      <path class="wv3" d="M0,175 C400,130 800,220 1200,175 C1600,130 2000,220 2400,175 C2640,140 2760,210 2880,175 L2880,240 L0,240Z"/>
+    </svg>
+  </div>
+
+  <!-- Hero text -->
+  <div class="hero-wrap" id="heroWrap">
+    <div class="hero-label r-fade">বাংলাদেশের সমুদ্রসৈকতের রানি</div>
+    <h1 class="hero-h1 r-up">৪ দিনের<br>কক্সবাজার ভ্রমণ</h1>
+    <p class="hero-sub r-up">সমুদ্র, সূর্যাস্ত, মেরিন ড্রাইভ ও দ্বীপের গল্প</p>
+    <div class="scroll-cue r-fade">
+      <div class="scroll-cue-line"></div>
+      <div class="scroll-cue-txt">নিচে স্ক্রল করুন</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     OVERVIEW STATS
+══════════════════════════════════════════ -->
+<div id="overview">
+  <div class="ov-item r-up">
+    <div class="ov-num">৪</div>
+    <div class="ov-lbl">দিনের<br>অ্যাডভেঞ্চার</div>
+  </div>
+  <div class="ov-item r-up">
+    <div class="ov-num">১২০</div>
+    <div class="ov-lbl">কিমি মেরিন<br>ড্রাইভ</div>
+  </div>
+  <div class="ov-item r-up">
+    <div class="ov-num">৫+</div>
+    <div class="ov-lbl">অনন্য<br>গন্তব্য</div>
+  </div>
+  <div class="ov-item r-up">
+    <div class="ov-num">∞</div>
+    <div class="ov-lbl">অবিস্মরণীয়<br>স্মৃতি</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TIMELINE OVERVIEW
+══════════════════════════════════════════ -->
+<section id="timeline">
+  <div class="sec-eyebrow r-up">যাত্রার ছক</div>
+  <h2 class="sec-title r-up">চার দিনের গল্পগাথা</h2>
+  <p class="sec-sub r-up">প্রতিটি ভোর এক নতুন রোমাঞ্চের আমন্ত্রণ নিয়ে আসে</p>
+
+  <div class="tl-wrap">
+    <!-- Row 1 -->
+    <div class="tl-row">
+      <div class="tl-card r-left">
+        <span class="tl-day-pill">দিন ১</span>
+        <h3>সমুদ্রের সাথে প্রথম পরিচয়</h3>
+        <p>কক্সবাজার আগমন, হোটেল চেক-ইন, কলাতলী ও সুগন্ধা বিচ ভ্রমণ, হিমছড়িতে স্বপ্নের মতো সূর্যাস্ত।</p>
+      </div>
+      <div class="tl-spacer">
+        <div class="tl-line-seg" style="height:50px"></div>
+        <div class="tl-pin"></div>
+        <div class="tl-line-seg" style="height:50px"></div>
+      </div>
+      <div class="tl-card-empty"></div>
+    </div>
+    <!-- Row 2 -->
+    <div class="tl-row">
+      <div class="tl-card-empty"></div>
+      <div class="tl-spacer">
+        <div class="tl-line-seg" style="height:50px"></div>
+        <div class="tl-pin"></div>
+        <div class="tl-line-seg" style="height:50px"></div>
+      </div>
+      <div class="tl-card-r r-right">
+        <span class="tl-day-pill">দিন ২</span>
+        <h3>মেরিন ড্রাইভের মহাযাত্রা</h3>
+        <p>বিশ্বের দীর্ঘতম সড়ক ধরে ইনানী, সামলাপুর, জাহাজপুরা হয়ে শাহপরীর দ্বীপের রোমাঞ্চকর সফর।</p>
+      </div>
+    </div>
+    <!-- Row 3 -->
+    <div class="tl-row">
+      <div class="tl-card r-left">
+        <span class="tl-day-pill">দিন ৩</span>
+        <h3>মহেশখালীর রহস্যময় সৌন্দর্য</h3>
+        <p>ট্রলারে দ্বীপ আবিষ্কার, আদিনাথ মন্দির, পাহাড়ি পথে হাঁটা, অনিন্দ্যসুন্দর সামুদ্রিক দৃশ্য।</p>
+      </div>
+      <div class="tl-spacer">
+        <div class="tl-line-seg" style="height:50px"></div>
+        <div class="tl-pin"></div>
+        <div class="tl-line-seg" style="height:50px"></div>
+      </div>
+      <div class="tl-card-empty"></div>
+    </div>
+    <!-- Row 4 -->
+    <div class="tl-row">
+      <div class="tl-card-empty"></div>
+      <div class="tl-spacer">
+        <div class="tl-line-seg" style="height:50px"></div>
+        <div class="tl-pin" style="background:radial-gradient(circle,#ffd700,#ff8c00);border-color:#ffd700;box-shadow:0 0 0 6px rgba(255,215,0,.1),0 0 24px rgba(255,165,0,.4)"></div>
+        <div class="tl-line-seg" style="height:50px;opacity:.1"></div>
+      </div>
+      <div class="tl-card-r r-right">
+        <span class="tl-day-pill" style="background:linear-gradient(135deg,rgba(180,100,0,.5),rgba(255,165,0,.35));color:var(--c-gold);border-color:rgba(255,165,0,.3)">দিন ৪</span>
+        <h3>বিদায়, আবার দেখা হবে</h3>
+        <p>শেষ সূর্যোদয় উপভোগ, বালিয়াড়িতে ছায়া ফেলে যাওয়া, স্মৃতিচিহ্ন কেনাকাটা, বাড়ির পথে যাত্রা।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     DAY 1
+══════════════════════════════════════════ -->
+<section class="day-sec" id="d1">
+  <div class="day-bg" id="d1-bg"></div>
+  <div class="d1-rays"></div>
+  <div class="d1-sun"></div>
+  <div class="d1-sand"></div>
+  <div class="d1-sand-tex"></div>
+
+  <div class="day-fg">
+    <div class="day-tag r-fade"><span class="day-tag-dot"></span>প্রথম দিন · আগমন ও সূর্যাস্ত</div>
+    <h2 class="day-h2 r-up" style="background:linear-gradient(145deg,#ffffff,#ffe0a0,#ff9040);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+      সমুদ্রের সাথে<br>প্রথম পরিচয়
+    </h2>
+    <p class="day-desc r-up">
+      বাড়ি থেকে বেরিয়ে পড়লেই শুরু হয় এক নতুন জীবনের গল্প। কক্সবাজারের মাটিতে পা রাখতেই মনে হয়, সমুদ্র স্বয়ং আমন্ত্রণ জানাচ্ছে।
+    </p>
+    <div class="pill-row r-fade">
+      <span class="pill"><span class="pill-dot"></span>আগমন সকাল ১০টা</span>
+      <span class="pill"><span class="pill-dot"></span>হিমছড়ি সূর্যাস্ত ৫:৪৫</span>
+      <span class="pill"><span class="pill-dot"></span>তাপমাত্রা ২৮°C</span>
+      <span class="pill"><span class="pill-dot"></span>সমুদ্রের ঢেউ মাঝারি</span>
+    </div>
+    <div class="cards r-scale">
+      <div class="gc"><span class="gc-icon">🏨</span><h4>হোটেলে চেক-ইন</h4><p>বিমানবন্দর বা বাসস্ট্যান্ড থেকে সরাসরি। ফ্রেশ হয়ে প্রথম ছুটে যাওয়া সমুদ্রের দিকে।</p></div>
+      <div class="gc"><span class="gc-icon">🏖️</span><h4>কলাতলী ও সুগন্ধা</h4><p>বালুকাবেলায় প্রথম পদচিহ্ন, নোনা বাতাসে বুক ভরিয়ে শ্বাস, ঢেউয়ের সাথে লুকোচুরি।</p></div>
+      <div class="gc"><span class="gc-icon">🌅</span><h4>হিমছড়ি সূর্যাস্ত</h4><p>পাহাড়ের চূড়া থেকে সমুদ্রে সূর্যের অস্ত যাওয়া — জীবনের সবচেয়ে সুন্দর রঙগুলো একসাথে।</p></div>
+      <div class="gc"><span class="gc-icon">🍤</span><h4>সী-ফুড ডিনার</h4><p>তাজা ইলিশ, চিংড়ি, ভেটকি — কক্সবাজারের রাতের সামুদ্রিক ভোজ অতুলনীয়।</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ROUTE MAP  (Day 2 prep)
+══════════════════════════════════════════ -->
+<section id="route">
+  <div class="route-inner">
+    <div class="sec-eyebrow r-up">দ্বিতীয় দিনের রোডম্যাপ</div>
+    <h2 class="sec-title r-up">মেরিন ড্রাইভ যাত্রাপথ</h2>
+    <p class="sec-sub r-up">একটানা ১২০ কিমি — বিশ্বের দীর্ঘতম সমুদ্রসৈকত সড়ক</p>
+
+    <div class="route-track">
+      <div class="route-track-line"></div>
+
+      <div class="rt-stop r-left">
+        <div class="rt-time">সকাল ৬:০০</div>
+        <div class="rt-mid"><div class="rt-dot" style="background:var(--c-gold);border-color:#ffa500;box-shadow:0 0 0 4px rgba(255,215,0,.1),0 0 16px rgba(255,165,0,.4)"></div></div>
+        <div class="rt-card"><b>কক্সবাজার</b><small>যাত্রার সূচনা · ০ কিমি</small></div>
+      </div>
+
+      <div class="rt-stop r-right">
+        <div class="rt-time">সকাল ৬:৪৫</div>
+        <div class="rt-mid"><div class="rt-dot"></div></div>
+        <div class="rt-card"><b>হিমছড়ি</b><small>পাহাড় ও ঝর্ণা · ১৮ কিমি</small></div>
+      </div>
+
+      <div class="rt-stop r-left">
+        <div class="rt-time">সকাল ৭:৪৫</div>
+        <div class="rt-mid"><div class="rt-dot"></div></div>
+        <div class="rt-card"><b>ইনানী বিচ</b><small>প্রবাল পাথরের সৈকত · ৩৫ কিমি</small></div>
+      </div>
+
+      <div class="rt-stop r-right">
+        <div class="rt-time">সকাল ৯:১৫</div>
+        <div class="rt-mid"><div class="rt-dot"></div></div>
+        <div class="rt-card"><b>সামলাপুর</b><small>নির্জন সৈকত · ৫৫ কিমি</small></div>
+      </div>
+
+      <div class="rt-stop r-left">
+        <div class="rt-time">সকাল ১০:৩০</div>
+        <div class="rt-mid"><div class="rt-dot"></div></div>
+        <div class="rt-card"><b>জাহাজপুরা</b><small>পাহাড়ি বাঁক · ৭৮ কিমি</small></div>
+      </div>
+
+      <div class="rt-stop final r-right">
+        <div class="rt-time">দুপুর ১:০০</div>
+        <div class="rt-mid"><div class="rt-dot"></div></div>
+        <div class="rt-card"><b>শাহপরীর দ্বীপ</b><small>চূড়ান্ত গন্তব্য · ১২০+ কিমি</small></div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:44px" class="r-fade">
+      <span class="pill"><span class="pill-dot"></span>মোট দূরত্ব ১২০+ কিমি</span>
+      <span class="pill"><span class="pill-dot"></span>যাত্রার সময় ~৭ ঘণ্টা</span>
+      <span class="pill"><span class="pill-dot"></span>বাইক বা মাইক্রোবাসে</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     DAY 2
+══════════════════════════════════════════ -->
+<section class="day-sec" id="d2">
+  <div class="day-bg" id="d2-bg"></div>
+
+  <!-- Road animation -->
+  <div class="road-stage">
+    <svg viewBox="0 0 1400 340" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#014060" stop-opacity=".7"/>
+          <stop offset="100%" stop-color="#001830" stop-opacity="1"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Sky glow at horizon -->
+      <ellipse cx="700" cy="160" rx="400" ry="40" fill="rgba(0,120,200,.08)"/>
+
+      <!-- Ocean -->
+      <rect x="0" y="200" width="1400" height="140" fill="url(#oceanGrad)"/>
+
+      <!-- Ocean shimmer lines -->
+      <line x1="-100" y1="218" x2="1500" y2="218" stroke="#00B4D8" stroke-width=".8" stroke-dasharray="50,25" opacity=".35" class="rd-water-line" style="--ws:3.5s;--wso:-75px"/>
+      <line x1="-100" y1="240" x2="1500" y2="240" stroke="#0077B6" stroke-width=".8" stroke-dasharray="70,35" opacity=".25" class="rd-water-line" style="--ws:5s;--wso:105px"/>
+      <line x1="-100" y1="265" x2="1500" y2="265" stroke="#00B4D8" stroke-width=".8" stroke-dasharray="90,45" opacity=".2" class="rd-water-line" style="--ws:4s;--wso:-120px"/>
+      <line x1="-100" y1="290" x2="1500" y2="290" stroke="#0077B6" stroke-width=".8" stroke-dasharray="60,30" opacity=".15" class="rd-water-line" style="--ws:6s;--wso:90px"/>
+
+      <!-- Road surface -->
+      <rect x="0" y="168" width="1400" height="55" fill="#131824"/>
+      <rect x="0" y="168" width="1400" height="3" fill="rgba(255,255,255,.08)"/>
+      <rect x="0" y="220" width="1400" height="2" fill="rgba(255,255,255,.06)"/>
+
+      <!-- Road center dashes -->
+      <line x1="-100" y1="195" x2="1500" y2="195" stroke="#e8c840" stroke-width="2" stroke-dasharray="70,35" opacity=".45" class="rd-line"/>
+
+      <!-- Roadside shoulder -->
+      <rect x="0" y="165" width="1400" height="6" fill="#1e2535" opacity=".8"/>
+      <rect x="0" y="221" width="1400" height="5" fill="#1e2535" opacity=".6"/>
+
+      <!-- Guard rail -->
+      <rect x="0" y="162" width="1400" height="2" fill="rgba(200,200,220,.12)"/>
+
+      <!-- Palm trees LEFT side -->
+      <g opacity=".65">
+        <!-- Palm 1 -->
+        <line x1="180" y1="165" x2="187" y2="92" stroke="#1e3c10" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="183" cy="84" rx="24" ry="13" fill="#2a5818" transform="rotate(-8 183 84)"/>
+        <ellipse cx="195" cy="90" rx="18" ry="9" fill="#346c20" transform="rotate(15 195 90)"/>
+        <ellipse cx="170" cy="88" rx="18" ry="9" fill="#2a5818" transform="rotate(-20 170 88)"/>
+        <!-- Palm 2 -->
+        <line x1="460" y1="165" x2="467" y2="88" stroke="#1e3c10" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="463" cy="80" rx="22" ry="12" fill="#2a5818"/>
+        <ellipse cx="476" cy="86" rx="16" ry="8" fill="#346c20" transform="rotate(12 476 86)"/>
+        <!-- Palm 3 -->
+        <line x1="720" y1="165" x2="728" y2="94" stroke="#1e3c10" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="724" cy="86" rx="24" ry="13" fill="#2a5818"/>
+        <ellipse cx="738" cy="92" rx="18" ry="9" fill="#346c20" transform="rotate(18 738 92)"/>
+        <!-- Palm 4 -->
+        <line x1="980" y1="165" x2="986" y2="96" stroke="#1e3c10" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="983" cy="88" rx="20" ry="11" fill="#2a5818"/>
+        <!-- Palm 5 -->
+        <line x1="1230" y1="165" x2="1237" y2="90" stroke="#1e3c10" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="1234" cy="82" rx="18" ry="10" fill="#2a5818"/>
+      </g>
+
+      <!-- Destination pins -->
+      <g font-family="'Noto Sans Bengali',sans-serif" font-size="11" fill="#90E0EF" text-anchor="middle">
+        <circle cx="320" cy="158" r="5" fill="#90E0EF" opacity=".8"/>
+        <text x="320" y="147" opacity=".8">ইনানী</text>
+        <circle cx="590" cy="158" r="5" fill="#90E0EF" opacity=".8"/>
+        <text x="590" y="147" opacity=".8">সামলাপুর</text>
+        <circle cx="870" cy="158" r="5" fill="#FF7B54" opacity=".9"/>
+        <text x="870" y="147" fill="#FF7B54" opacity=".9">জাহাজপুরা</text>
+        <circle cx="1130" cy="158" r="6" fill="#FFD700"/>
+        <text x="1130" y="147" fill="#FFD700" font-weight="600">শাহপরীর দ্বীপ</text>
+      </g>
+
+      <!-- BIKE -->
+      <g class="rd-bike" transform="translate(90,124)">
+        <!-- Shadow -->
+        <ellipse cx="34" cy="44" rx="30" ry="5" fill="rgba(0,0,0,.3)"/>
+        <!-- Rear wheel -->
+        <circle cx="12" cy="36" r="10" fill="none" stroke="#90E0EF" stroke-width="2.5"/>
+        <circle cx="12" cy="36" r="3.5" fill="#90E0EF"/>
+        <!-- Spokes -->
+        <line x1="12" y1="26" x2="12" y2="46" stroke="#90E0EF" stroke-width="1" opacity=".4"/>
+        <line x1="2" y1="36" x2="22" y2="36" stroke="#90E0EF" stroke-width="1" opacity=".4"/>
+        <!-- Front wheel -->
+        <circle cx="58" cy="36" r="10" fill="none" stroke="#90E0EF" stroke-width="2.5"/>
+        <circle cx="58" cy="36" r="3.5" fill="#90E0EF"/>
+        <line x1="58" y1="26" x2="58" y2="46" stroke="#90E0EF" stroke-width="1" opacity=".4"/>
+        <line x1="48" y1="36" x2="68" y2="36" stroke="#90E0EF" stroke-width="1" opacity=".4"/>
+        <!-- Frame -->
+        <line x1="12" y1="36" x2="35" y2="18" stroke="#00B4D8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="35" y1="18" x2="58" y2="36" stroke="#00B4D8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="35" y1="18" x2="48" y2="36" stroke="#00B4D8" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <!-- Handlebar -->
+        <line x1="54" y1="20" x2="65" y2="15" stroke="#90E0EF" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="64" y1="14" x2="66" y2="19" stroke="#90E0EF" stroke-width="2" stroke-linecap="round"/>
+        <!-- Seat -->
+        <rect x="28" y="15" width="16" height="5" rx="2.5" fill="#0077B6"/>
+        <!-- Rider body -->
+        <ellipse cx="36" cy="10" rx="9" ry="11" fill="#001D3D"/>
+        <!-- Rider head + helmet -->
+        <circle cx="40" cy="1" r="6" fill="#001D3D"/>
+        <path d="M34,-5 Q40,-9 46,-5 Q46,2 40,3 Q34,2 34,-5Z" fill="#0077B6" opacity=".8"/>
+        <!-- Headlight glow -->
+        <circle cx="68" cy="28" r="4" fill="#FFD700" opacity=".6"/>
+        <ellipse cx="80" cy="28" rx="15" ry="5" fill="rgba(255,215,0,.15)"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="day-fg" style="padding-bottom:260px">
+    <div class="day-tag r-fade"><span class="day-tag-dot"></span>দ্বিতীয় দিন · মেরিন ড্রাইভ</div>
+    <h2 class="day-h2 r-up" style="background:linear-gradient(145deg,#c8f0ff,#60c8f0,#0080c0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+      মেরিন ড্রাইভের<br>মহাযাত্রা
+    </h2>
+    <p class="day-desc r-up">
+      বিশ্বের দীর্ঘতম সমুদ্রসৈকত সড়ক ধরে যখন বাইকের চাকা ঘোরে, তখন মনে হয় আকাশ আর সমুদ্র মিলেমিশে একাকার হয়ে গেছে।
+    </p>
+    <div class="cards r-scale">
+      <div class="gc"><span class="gc-icon">🌊</span><h4>ইনানী বিচ</h4><p>প্রবাল পাথরের রাজ্যে বিরতি, স্বচ্ছ নীল জলে পা ভেজানো, প্রকৃতির অনন্য সৌন্দর্য।</p></div>
+      <div class="gc"><span class="gc-icon">🏝️</span><h4>শাহপরীর দ্বীপ</h4><p>বাংলাদেশের সর্বদক্ষিণের ভূখণ্ড — এখানে দাঁড়ালে মনে হয় পৃথিবীর একপ্রান্তে এসে পৌঁছেছি।</p></div>
+      <div class="gc"><span class="gc-icon">🛣️</span><h4>সামুদ্রিক সড়ক</h4><p>একপাশে সবুজ পাহাড়, অন্যপাশে অনন্ত সমুদ্র — প্রতিটি বাঁকে লুকিয়ে থাকে বিস্ময়।</p></div>
+      <div class="gc"><span class="gc-icon">📷</span><h4>ড্রোন ভিউ</h4><p>ঝাউবনের সবুজ, পাথুরে সৈকতের ধূসর, সমুদ্রের নীল — এক ফ্রেমে পৃথিবীর সেরা রঙ।</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     DAY 3
+══════════════════════════════════════════ -->
+<section class="day-sec" id="d3">
+  <div class="day-bg" id="d3-bg"></div>
+  <div class="ocean-base"></div>
+
+  <!-- Ripples -->
+  <div class="ripple-center">
+    <div class="rr" style="--rrd:0s"></div>
+    <div class="rr" style="--rrd:1.2s"></div>
+    <div class="rr" style="--rrd:2.4s"></div>
+  </div>
+
+  <!-- Island silhouette -->
+  <div class="island-horizon">
+    <svg width="500" height="80" viewBox="0 0 500 80">
+      <path d="M0,80 Q60,30 120,50 Q150,20 185,42 Q220,5 255,38 Q295,12 335,45 Q375,22 410,50 Q460,30 500,80Z" fill="#0a2a1a" opacity=".7"/>
+      <path d="M185,42 L190,8 Q215,0 220,12 L220,40Z" fill="#142a10" opacity=".6"/>
+      <path d="M255,38 L258,10 Q275,2 280,14 L282,36Z" fill="#142a10" opacity=".5"/>
+    </svg>
+  </div>
+
+  <!-- Boat -->
+  <div class="boat-wrap">
+    <svg width="180" height="100" viewBox="0 0 180 100">
+      <!-- Wake lines -->
+      <path d="M20,75 Q90,85 160,75" fill="none" stroke="rgba(0,180,216,.3)" stroke-width="1.5"/>
+      <path d="M0,80 Q90,92 180,80" fill="none" stroke="rgba(0,180,216,.2)" stroke-width="1"/>
+      <!-- Hull -->
+      <path d="M25,60 Q90,75 155,60 L145,72 Q90,84 35,72 Z" fill="#1a3550" stroke="#00B4D8" stroke-width="1.2"/>
+      <!-- Deck -->
+      <rect x="50" y="52" width="80" height="10" rx="3" fill="#0d2540"/>
+      <!-- Mast -->
+      <line x1="90" y1="52" x2="90" y2="10" stroke="rgba(144,224,239,.7)" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Main sail -->
+      <path d="M90,12 L90,50 L130,34 Z" fill="rgba(144,224,239,.55)" stroke="rgba(144,224,239,.4)" stroke-width="1"/>
+      <!-- Fore sail -->
+      <path d="M90,18 L90,50 L60,36 Z" fill="rgba(144,224,239,.35)" stroke="rgba(144,224,239,.3)" stroke-width=".8"/>
+      <!-- Flag -->
+      <path d="M90,10 L90,20 L104,15 Z" fill="#FF7B54"/>
+      <!-- Cabin -->
+      <rect x="70" y="44" width="30" height="12" rx="3" fill="#0a1e30"/>
+      <rect x="74" y="46" width="8" height="7" rx="1" fill="rgba(144,224,239,.2)"/>
+    </svg>
+  </div>
+
+  <div class="day-fg">
+    <div class="day-tag r-fade"><span class="day-tag-dot"></span>তৃতীয় দিন · দ্বীপ আবিষ্কার</div>
+    <h2 class="day-h2 r-up" style="background:linear-gradient(145deg,#c0e8f8,#80c8e8,#40a0c8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+      মহেশখালীর<br>রহস্যময় সৌন্দর্য
+    </h2>
+    <p class="day-desc r-up">
+      ট্রলারে চড়ে যখন দূরে মহেশখালীর রূপরেখা ভেসে ওঠে, মনে হয় রূপকথার দেশে পাড়ি দিচ্ছি। প্রতিটি ঢেউ যেন একটি নতুন গল্পের সূচনা।
+    </p>
+    <div class="pill-row r-fade">
+      <span class="pill"><span class="pill-dot"></span>নৌকা যাত্রা ৪৫ মিনিট</span>
+      <span class="pill"><span class="pill-dot"></span>প্রস্থান সকাল ৮টা</span>
+      <span class="pill"><span class="pill-dot"></span>ইতিহাস ও প্রকৃতি</span>
+    </div>
+    <div class="cards r-scale">
+      <div class="gc"><span class="gc-icon">⛵</span><h4>ট্রলার যাত্রা</h4><p>সমুদ্রের বুক চিরে ট্রলারে দ্বীপে যাওয়া, পথে ডলফিন দেখার সৌভাগ্য হতে পারে।</p></div>
+      <div class="gc"><span class="gc-icon">🛕</span><h4>আদিনাথ মন্দির</h4><p>পাহাড়চূড়ায় প্রাচীন মন্দির, ইতিহাস আর আধ্যাত্মিকতার এক অপূর্ব মিলনস্থল।</p></div>
+      <div class="gc"><span class="gc-icon">🏔️</span><h4>পাহাড়ে ট্রেকিং</h4><p>সবুজ পাহাড়ের পথে হাঁটা, উপর থেকে দেখা অসীম সমুদ্র — মুহূর্তটি অনন্য।</p></div>
+      <div class="gc"><span class="gc-icon">🦀</span><h4>স্থানীয় বাজার</h4><p>শুঁটকি, ঝিনুক, পান — মহেশখালীর বাজারে হারিয়ে যাওয়ার আনন্দ আলাদা।</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     DAY 4
+══════════════════════════════════════════ -->
+<section class="day-sec" id="d4">
+  <div class="day-bg" id="d4-bg"></div>
+  <div class="sr-glow"></div>
+  <div class="sr-disc"><div class="sr-disc-inner"></div></div>
+
+  <div class="day-fg">
+    <div class="day-tag r-fade"><span class="day-tag-dot" style="background:var(--c-gold)"></span>চতুর্থ দিন · বিদায়বেলা</div>
+    <h2 class="day-h2 r-up" style="background:linear-gradient(145deg,#fff8d0,#ffd060,#ff8840);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+      বিদায়,<br>আবার দেখা হবে
+    </h2>
+    <p class="day-desc r-up">
+      শেষ সকালের সমুদ্রটা সবচেয়ে সুন্দর দেখায়। হয়তো কারণ এই মুহূর্তটা চিরকাল মনে থাকবে বলে আগে থেকেই জানি।
+    </p>
+
+    <div class="mem-grid r-scale">
+      <div class="mc" data-label="ভোরের সূর্যোদয়" style="background:linear-gradient(145deg,#0a1a30,#004080)">
+        <div class="mc-inner">🌅</div>
+      </div>
+      <div class="mc" data-label="শেষবার সমুদ্রে" style="background:linear-gradient(145deg,#002040,#005090)">
+        <div class="mc-inner">🌊</div>
+      </div>
+      <div class="mc" data-label="ঝিনুক সংগ্রহ" style="background:linear-gradient(145deg,#301500,#704020)">
+        <div class="mc-inner">🐚</div>
+      </div>
+      <div class="mc" data-label="বার্মিজ মার্কেট" style="background:linear-gradient(145deg,#200a40,#502080)">
+        <div class="mc-inner">🛍️</div>
+      </div>
+      <div class="mc" data-label="শেষ ছবি" style="background:linear-gradient(145deg,#0a2a18,#1a6040)">
+        <div class="mc-inner">📸</div>
+      </div>
+      <div class="mc" data-label="বাড়ির পথে" style="background:linear-gradient(145deg,#301000,#804020)">
+        <div class="mc-inner">🏠</div>
+      </div>
+    </div>
+
+    <div class="pill-row r-fade" style="margin-top:36px;justify-content:center">
+      <span class="pill"><span class="pill-dot" style="background:var(--c-gold)"></span>সূর্যোদয় ভোর ৫:৪২</span>
+      <span class="pill"><span class="pill-dot" style="background:var(--c-gold)"></span>বার্মিজ মার্কেট</span>
+      <span class="pill"><span class="pill-dot" style="background:var(--c-gold)"></span>প্রস্থান দুপুরে</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FINALE
+══════════════════════════════════════════ -->
+<section id="finale">
+  <div class="fin-glow"></div>
+
+  <!-- Ocean waves at bottom -->
+  <div class="fin-ocean">
+    <svg viewBox="0 0 1440 280" preserveAspectRatio="none">
+      <path class="fwv" style="--fd:7s" fill="rgba(0,40,80,.5)" d="M0,120 C200,80 400,160 600,120 C800,80 1000,160 1200,120 C1300,100 1380,140 1440,120 L1440,280 L0,280Z"/>
+      <path class="fwv" style="--fd:9s" fill="rgba(0,20,50,.7)" d="M0,155 C240,120 480,190 720,155 C960,120 1200,190 1440,155 L1440,280 L0,280Z"/>
+      <path class="fwv" style="--fd:6s" fill="#000d1f" d="M0,185 C300,160 600,210 900,185 C1100,168 1300,200 1440,185 L1440,280 L0,280Z"/>
+    </svg>
+  </div>
+
+  <div class="fin-inner">
+    <div class="fin-rule r-fade"></div>
+    <blockquote class="fin-quote r-up">
+      <i class="fin-qmark">"</i>ভ্রমণ শেষ হয়,<br>স্মৃতি থেকে যায়।<i class="fin-qmark">"</i>
+    </blockquote>
+    <p class="fin-sub r-up">
+      ৪ দিনের কক্সবাজার ভ্রমণের প্রতিটি মুহূর্ত চিরস্মরণীয় হয়ে থাকুক। সমুদ্রের ডাক একদিন আবার আসবে — আর সেদিন আমরা আবার ছুটে যাব।
+    </p>
+    <div class="fin-tags r-fade">
+      <span class="fin-tag">🌊 কক্সবাজার সৈকত</span>
+      <span class="fin-tag">🏝️ মহেশখালী দ্বীপ</span>
+      <span class="fin-tag">🛣️ মেরিন ড্রাইভ</span>
+      <span class="fin-tag">🏔️ হিমছড়ি পাহাড়</span>
+      <span class="fin-tag">⛵ শাহপরীর দ্বীপ</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer>
+  <div class="ft-brand">কক্সবাজার ভ্রমণ গাইড</div>
+  <div class="ft-divider"></div>
+  <p>বাংলাদেশের সমুদ্রসৈকতের রানি</p>
+  <p>বিশ্বের দীর্ঘতম প্রাকৃতিক সমুদ্রসৈকত · দৈর্ঘ্য ১২০ কিলোমিটার</p>
+  <div class="ft-divider"></div>
+  <p style="font-size:12px;opacity:.18;margin-top:4px">সমুদ্র আমাদের ডাকে, আমরা সাড়া দিই</p>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── GSAP Setup ── */
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ── Progress bar ── */
+  function updateProgress(){
+    const scrollTop=window.scrollY;
+    const docH=document.documentElement.scrollHeight-window.innerHeight;
+    const pct=docH>0?(scrollTop/docH)*100:0;
+    document.getElementById('prog').style.width=pct+'%';
+  }
+  window.addEventListener('scroll',updateProgress,{passive:true});
+
+  /* ── Nav solid on scroll ── */
+  window.addEventListener('scroll',function(){
+    document.getElementById('nav').classList.toggle('solid',window.scrollY>60);
+  },{passive:true});
+
+  /* ── Stars ── */
+  const starField=document.getElementById('stars');
+  for(let i=0;i<90;i++){
+    const s=document.createElement('div');
+    s.className='st';
+    const sz=Math.random()*2.2+.6;
+    const op=(.4+Math.random()*.6).toFixed(2);
+    const dur=(2+Math.random()*4).toFixed(1)+'s';
+    const dl=(Math.random()*5).toFixed(1)+'s';
+    s.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+
+      (Math.random()*100)+'%;top:'+(Math.random()*65)+'%;'+
+      '--op:'+op+';--dur:'+dur+';--dl:'+dl;
+    starField.appendChild(s);
+  }
+
+  /* ── Bubbles in hero ── */
+  const hero=document.getElementById('hero');
+  for(let i=0;i<18;i++){
+    const b=document.createElement('div');
+    b.className='bubble';
+    const sz=Math.random()*10+4;
+    const dx=(Math.random()*80-40)+'px';
+    b.style.cssText='width:'+sz+'px;height:'+sz+'px;'+
+      'left:'+(Math.random()*100)+'%;'+
+      'bottom:'+(Math.random()*30)+'%;'+
+      '--bddur:'+(5+Math.random()*10)+'s;'+
+      '--bddl:'+(Math.random()*8)+'s;'+
+      '--bx:'+dx;
+    hero.appendChild(b);
+  }
+
+  /* ── Hero entrance animations ── */
+  const heroTL=gsap.timeline({defaults:{ease:'power3.out'}});
+  heroTL
+    .to('.hero-label',{opacity:1,y:0,duration:.8,delay:.3})
+    .to('.hero-h1',{opacity:1,y:0,duration:1},{offset:'-=.4'})
+    .to('.hero-sub',{opacity:1,y:0,duration:.8},{offset:'-=.5'})
+    .to('.scroll-cue',{opacity:1,duration:.6},{offset:'-=.2'});
+
+  /* ── Hero parallax ── */
+  gsap.to('#heroWrap',{
+    yPercent:-20,opacity:.15,ease:'none',
+    scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}
+  });
+  gsap.to('.wave-wrap',{
+    y:-40,ease:'none',
+    scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}
+  });
+
+  /* ── Day section background parallax ── */
+  ['d1-bg','d2-bg','d3-bg','d4-bg'].forEach(function(id){
+    const el=document.getElementById(id);
+    if(!el)return;
+    gsap.fromTo(el,
+      {y:'-10%'},
+      {y:'10%',ease:'none',
+       scrollTrigger:{trigger:el.parentElement,start:'top bottom',end:'bottom top',scrub:true}
+      }
+    );
+  });
+
+  /* ── Sun parallax day 1 ── */
+  gsap.to('.d1-sun',{
+    y:-60,ease:'none',
+    scrollTrigger:{trigger:'#d1',start:'top bottom',end:'bottom top',scrub:true}
+  });
+  gsap.to('.d1-rays',{
+    y:-60,ease:'none',
+    scrollTrigger:{trigger:'#d1',start:'top bottom',end:'bottom top',scrub:true}
+  });
+
+  /* ── Overview counter animation ── */
+  ScrollTrigger.create({
+    trigger:'#overview',start:'top 80%',once:true,
+    onEnter:function(){
+      gsap.to('.ov-num',{
+        duration:.6,stagger:.12,ease:'power2.out',
+        opacity:1,y:0
+      });
+    }
+  });
+
+  /* ── Universal reveal ── */
+  function makeReveal(selector,from,extra){
+    extra=extra||{};
+    document.querySelectorAll(selector).forEach(function(el,i){
+      gsap.fromTo(el,
+        Object.assign({opacity:0},from),
+        Object.assign({
+          opacity:1,x:0,y:0,scale:1,
+          duration:.85,delay:i*.06,ease:'power3.out',
+          scrollTrigger:{trigger:el,start:'top 90%',toggleActions:'play none none none'}
+        },extra)
+      );
+    });
+  }
+  makeReveal('.r-up',{y:38});
+  makeReveal('.r-left',{x:-42});
+  makeReveal('.r-right',{x:42});
+  makeReveal('.r-scale',{scale:.92,y:20});
+  makeReveal('.r-fade',{});
+
+  /* ── Timeline line draw ── */
+  gsap.from('#timeline::before',{scaleY:0,ease:'none',
+    scrollTrigger:{trigger:'#timeline',start:'top 75%',end:'bottom 25%',scrub:true}
+  });
+
+  /* ── Cards stagger within grids ── */
+  document.querySelectorAll('.cards').forEach(function(grid){
+    const cards=grid.querySelectorAll('.gc');
+    gsap.fromTo(cards,
+      {opacity:0,y:28,scale:.96},
+      {opacity:1,y:0,scale:1,duration:.65,stagger:.1,ease:'power2.out',
+       scrollTrigger:{trigger:grid,start:'top 88%',toggleActions:'play none none none'}
+      }
+    );
+  });
+
+  /* ── Route stops stagger ── */
+  const rtStops=document.querySelectorAll('.rt-stop');
+  rtStops.forEach(function(el,i){
+    gsap.fromTo(el,
+      {opacity:0,y:20},
+      {opacity:1,y:0,duration:.6,delay:i*.1,ease:'power2.out',
+       scrollTrigger:{trigger:'#route',start:'top 75%',toggleActions:'play none none none'}
+      }
+    );
+  });
+
+  /* ── Memory cells stagger ── */
+  const memCells=document.querySelectorAll('.mc');
+  if(memCells.length){
+    gsap.fromTo(memCells,
+      {opacity:0,scale:.85,y:16},
+      {opacity:1,scale:1,y:0,duration:.55,stagger:.08,ease:'back.out(1.4)',
+       scrollTrigger:{trigger:'.mem-grid',start:'top 88%',toggleActions:'play none none none'}
+      }
+    );
+  }
+
+  /* ── TL pins pop ── */
+  const tlPins=document.querySelectorAll('.tl-pin');
+  if(tlPins.length){
+    gsap.fromTo(tlPins,
+      {scale:0,opacity:0},
+      {scale:1,opacity:1,duration:.5,stagger:.18,ease:'back.out(2)',
+       scrollTrigger:{trigger:'#timeline',start:'top 65%',toggleActions:'play none none none'}
+      }
+    );
+  }
+
+  /* ── Overview items ── */
+  const ovItems=document.querySelectorAll('.ov-item');
+  if(ovItems.length){
+    gsap.fromTo(ovItems,
+      {opacity:0,y:24},
+      {opacity:1,y:0,duration:.7,stagger:.1,ease:'power2.out',
+       scrollTrigger:{trigger:'#overview',start:'top 80%',toggleActions:'play none none none'}
+      }
+    );
+  }
+
+  /* ── Finale elements ── */
+  gsap.fromTo('.fin-quote',
+    {opacity:0,y:50},
+    {opacity:1,y:0,duration:1.2,ease:'power3.out',
+     scrollTrigger:{trigger:'.fin-quote',start:'top 80%',toggleActions:'play none none none'}
+    }
+  );
+  gsap.fromTo('.fin-sub',
+    {opacity:0,y:28},
+    {opacity:1,y:0,duration:.9,delay:.25,ease:'power2.out',
+     scrollTrigger:{trigger:'.fin-sub',start:'top 85%',toggleActions:'play none none none'}
+    }
+  );
+  gsap.fromTo('.fin-tags',
+    {opacity:0,y:20},
+    {opacity:1,y:0,duration:.7,delay:.4,ease:'power2.out',
+     scrollTrigger:{trigger:'.fin-tags',start:'top 90%',toggleActions:'play none none none'}
+    }
+  );
+
+  /* ── Finale ocean parallax ── */
+  gsap.to('.fin-ocean',{
+    y:-60,ease:'none',
+    scrollTrigger:{trigger:'#finale',start:'top bottom',end:'bottom top',scrub:true}
+  });
+
+  /* ── Sunrise glow parallax ── */
+  gsap.to('.sr-glow',{
+    scale:1.4,opacity:1,ease:'none',
+    scrollTrigger:{trigger:'#d4',start:'top bottom',end:'bottom top',scrub:true}
+  });
+
+  /* ── ScrollTrigger refresh after fonts load ── */
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(function(){ScrollTrigger.refresh()});
+  }
+
+})();
+</script>
+</body>
+</html>
